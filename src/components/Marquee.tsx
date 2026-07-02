@@ -12,7 +12,19 @@ const items = [
   'CUSTOM STOREFRONTS',
 ];
 
-const Marquee: React.FC = () => {
+interface MarqueeProps {
+  variant?: 'default' | 'square-dots';
+}
+
+const Marquee: React.FC<MarqueeProps> = ({ variant = 'default' }) => {
+  if (variant === 'square-dots') {
+    return (
+      <div className="marquee-square-dots" aria-hidden="true">
+        <div className="marquee-square-dots__track" />
+      </div>
+    );
+  }
+
   return (
     <div className="marquee">
       <div className="marquee__track">

@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import Lenis from 'lenis';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Marquee from './components/Marquee';
@@ -9,6 +10,21 @@ import CustomCursor from './components/CustomCursor';
 import './App.css';
 
 const App: React.FC = () => {
+  useEffect(() => {
+    const lenis = new Lenis();
+
+    function raf(time: number) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+
+    requestAnimationFrame(raf);
+
+    return () => {
+      lenis.destroy();
+    };
+  }, []);
+
   return (
     <>
       <CustomCursor />
@@ -17,6 +33,7 @@ const App: React.FC = () => {
         <Hero />
         <Marquee />
         <Services />
+        <Marquee variant="square-dots" />
         <Contact />
       </main>
       <Footer />

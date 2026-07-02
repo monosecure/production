@@ -10,9 +10,29 @@
   padding: calc(70px + var(--space-12)) var(--space-8) var(--space-16);
   overflow: hidden;
   background-color: var(--ms-orange);
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 80' preserveAspectRatio='none'><path d='M0 40 Q 50 0 100 40 T 200 40 T 300 40 T 400 40 T 500 40 T 600 40 T 700 40 T 800 40 T 900 40 T 1000 40 T 1100 40 T 1200 40' fill='none' stroke='%230a0a0a' stroke-width='4'/></svg>");
+}
+
+/* Animated wave layer */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  /* Two seamless wave tiles side-by-side so we can scroll one full tile */
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 80' preserveAspectRatio='none'><path d='M0 40 Q 50 0 100 40 T 200 40 T 300 40 T 400 40 T 500 40 T 600 40 T 700 40 T 800 40 T 900 40 T 1000 40 T 1100 40 T 1200 40' fill='none' stroke='%230a0a0a' stroke-width='4'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 80' preserveAspectRatio='none'><path d='M0 40 Q 50 0 100 40 T 200 40 T 300 40 T 400 40 T 500 40 T 600 40 T 700 40 T 800 40 T 900 40 T 1000 40 T 1100 40 T 1200 40' fill='none' stroke='%230a0a0a' stroke-width='4'/></svg>");
+  background-size: 50% 80px;
   background-repeat: repeat;
-  background-size: 100% 80px;
+  background-position: 0 0, 50% 0;
+  opacity: 0.22;
+  animation: waveScroll 3s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes waveScroll {
+  from { background-position: 0 0, 50% 0; }
+  to   { background-position: -50% 0, 0 0; }
 }
 
 /* Content */
@@ -158,13 +178,18 @@
 
 .hero__btn-arrow {
   font-size: 1rem;
-  transition: transform 0.3s ease;
   color: var(--ms-orange); /* yellow icon on black button */
+  /* No transition — the hover animation takes over */
 }
 
 .hero__btn-primary:hover .hero__btn-arrow {
-  transform: translateY(3px);
   color: var(--ms-ink); /* black icon when button turns orange on hover */
+  animation: arrowBounce 0.6s ease-in-out infinite;
+}
+
+@keyframes arrowBounce {
+  0%,  100% { transform: translateY(0); }
+  50%        { transform: translateY(5px); }
 }
 
 /* Send/Arrow icon on the text link button inherits ink color — fine */
@@ -220,6 +245,13 @@
 /* Hide empty subtitle */
 .hero__subtitle:empty {
   display: none;
+}
+
+/* Desktop: slower wave drift */
+@media (min-width: 769px) {
+  .hero::before {
+    animation-duration: 8s;
+  }
 }
 
 /* RESPONSIVE */
@@ -285,6 +317,17 @@
   .hero__btn-primary {
     width: 100%;
     justify-content: center;
+  }
+
+  /* Decompress wave lines on mobile — taller rows give more breathing room */
+  .hero::before {
+    background-size: 75% 47px;
+    opacity: 0.22;
+  }
+
+  @keyframes waveScroll {
+    from { background-position: 0 0, 50% 0; }
+    to   { background-position: -50% 0, 0 0; }
   }
 }
 

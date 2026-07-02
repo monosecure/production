@@ -65,7 +65,7 @@ const Contact: React.FC = () => {
             </div>
 
             <a
-              href="https://maps.app.goo.gl/9evgpDVfUw4L5fqf6"
+              href="https://maps.app.goo.gl/DfXpj37VDHxyzqZu5 "
               target="_blank"
               rel="noreferrer"
               className="contact__info-card"
@@ -74,7 +74,7 @@ const Contact: React.FC = () => {
               <div className="contact__info-icon"><MapPin size={20} strokeWidth={1.75} /></div>
               <div>
                 <div className="contact__info-label">STUDIO</div>
-                <span className="contact__info-value">B-1/2, Shree Krishna Center, Netaji Rd, Mithakhali, Navrangpura, Ahmedabad, Gujarat 380009</span>
+                <span className="contact__info-value">B/11, Shree Krishna Center, Netaji Rd, Mithakhali, Navrangpura, Ahmedabad, Gujarat 380009</span>
               </div>
             </a>
           </div>
@@ -84,7 +84,7 @@ const Contact: React.FC = () => {
         <div className="contact__right">
           <div className="contact__form-wrapper">
             <div className="contact__form-header">
-              <span className="contact__form-title">PROJECT INQUIRY · V1</span>
+              <span className="contact__form-title">PROJECT INQUIRY</span>
               <span className="contact__form-required">* All fields required</span>
             </div>
 

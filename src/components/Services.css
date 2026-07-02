@@ -5,11 +5,29 @@
   position: relative;
   padding: var(--space-20) 0 var(--space-24);
   overflow: hidden;
-  /* Subtle wave background via CSS — matches original .bg-waves-subtle */
   background-color: var(--ms-cream);
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 80' preserveAspectRatio='none'><path d='M0 40 Q 50 0 100 40 T 200 40 T 300 40 T 400 40 T 500 40 T 600 40 T 700 40 T 800 40 T 900 40 T 1000 40 T 1100 40 T 1200 40' fill='none' stroke='%230a0a0a' stroke-width='2' opacity='0.18'/></svg>");
+}
+
+/* Animated wave layer */
+.services::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 80' preserveAspectRatio='none'><path d='M0 40 Q 50 0 100 40 T 200 40 T 300 40 T 400 40 T 500 40 T 600 40 T 700 40 T 800 40 T 900 40 T 1000 40 T 1100 40 T 1200 40' fill='none' stroke='%230a0a0a' stroke-width='2'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 80' preserveAspectRatio='none'><path d='M0 40 Q 50 0 100 40 T 200 40 T 300 40 T 400 40 T 500 40 T 600 40 T 700 40 T 800 40 T 900 40 T 1000 40 T 1100 40 T 1200 40' fill='none' stroke='%230a0a0a' stroke-width='2'/></svg>");
+  background-size: 50% 80px;
   background-repeat: repeat;
-  background-size: 100% 120px;
+  background-position: 0 0, 50% 0;
+  opacity: 0.25;
+  animation: servicesWaveScroll 3s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes servicesWaveScroll {
+  from { background-position: 0 0, 50% 0; }
+  to   { background-position: -50% 0, 0 0; }
 }
 
 .services__container {
@@ -224,6 +242,13 @@
   opacity: 1;
 }
 
+/* Desktop: slower wave drift */
+@media (min-width: 769px) {
+  .services::before {
+    animation-duration: 8s;
+  }
+}
+
 /* RESPONSIVE */
 @media (max-width: 1024px) {
   .services__grid {
@@ -243,5 +268,10 @@
 
   .services__count {
     align-self: flex-start;
+  }
+
+  /* Match hero mobile wave size */
+  .services::before {
+    background-size: 75% 47px;
   }
 }
