@@ -10,6 +10,16 @@ const Contact: React.FC = () => {
     message: '',
   });
   const [submitted, setSubmitted] = useState(false);
+  const [submitAttempted, setSubmitAttempted] = useState(false);
+
+  const errors = {
+    name: form.name.trim() ? '' : 'Your name is required.',
+    email: form.email.trim() ? '' : 'Email is required.',
+    subject: form.subject.trim() ? '' : 'Subject is required.',
+    message: form.message.trim() ? '' : 'Message is required.',
+  };
+
+  const hasErrors = Object.values(errors).some(Boolean);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -19,6 +29,12 @@ const Contact: React.FC = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    setSubmitAttempted(true);
+
+    if (hasErrors) {
+      return;
+    }
+
     // Simulate submission
     setSubmitted(true);
   };
@@ -95,7 +111,16 @@ const Contact: React.FC = () => {
                 <p>We'll get back to you within one business day.</p>
                 <button
                   className="contact__success-reset"
-                  onClick={() => setSubmitted(false)}
+                  onClick={() => {
+                    setSubmitted(false);
+                    setSubmitAttempted(false);
+                    setForm({
+                      name: '',
+                      email: '',
+                      subject: '',
+                      message: '',
+                    });
+                  }}
                 >
                   Send another message <ArrowRight size={14} strokeWidth={2} style={{ marginLeft: 4, verticalAlign: 'middle' }} />
                 </button>
@@ -114,8 +139,15 @@ const Contact: React.FC = () => {
                     placeholder="[NAME]"
                     value={form.name}
                     onChange={handleChange}
+                    aria-invalid={submitAttempted && Boolean(errors.name)}
+                    aria-describedby={submitAttempted && errors.name ? 'name-error' : undefined}
                     required
                   />
+                  {submitAttempted && errors.name && (
+                    <p id="name-error" className="contact__form-error">
+                      {errors.name}
+                    </p>
+                  )}
                 </div>
 
                 <div className="contact__form-group">
@@ -130,8 +162,15 @@ const Contact: React.FC = () => {
                     placeholder="[EMAIL_ADDRESS]"
                     value={form.email}
                     onChange={handleChange}
+                    aria-invalid={submitAttempted && Boolean(errors.email)}
+                    aria-describedby={submitAttempted && errors.email ? 'email-error' : undefined}
                     required
                   />
+                  {submitAttempted && errors.email && (
+                    <p id="email-error" className="contact__form-error">
+                      {errors.email}
+                    </p>
+                  )}
                 </div>
 
                 <div className="contact__form-group">
@@ -146,8 +185,15 @@ const Contact: React.FC = () => {
                     placeholder="[E-COMM BUILD, AUDITING, ETC]"
                     value={form.subject}
                     onChange={handleChange}
+                    aria-invalid={submitAttempted && Boolean(errors.subject)}
+                    aria-describedby={submitAttempted && errors.subject ? 'subject-error' : undefined}
                     required
                   />
+                  {submitAttempted && errors.subject && (
+                    <p id="subject-error" className="contact__form-error">
+                      {errors.subject}
+                    </p>
+                  )}
                 </div>
 
                 <div className="contact__form-group">
@@ -162,8 +208,15 @@ const Contact: React.FC = () => {
                     value={form.message}
                     onChange={handleChange}
                     rows={5}
+                    aria-invalid={submitAttempted && Boolean(errors.message)}
+                    aria-describedby={submitAttempted && errors.message ? 'message-error' : undefined}
                     required
                   />
+                  {submitAttempted && errors.message && (
+                    <p id="message-error" className="contact__form-error">
+                      {errors.message}
+                    </p>
+                  )}
                 </div>
 
                 <button type="submit" className="contact__submit">

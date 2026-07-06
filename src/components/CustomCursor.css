@@ -37,24 +37,23 @@
 
   will-change: transform, background-color;
 
-  background-color: #000000;
+  background-color: transparent;
+  border: 2.5px solid #000000;
 
   transition:
     width var(--cursor-speed) ease,
     height var(--cursor-speed) ease,
-    margin var(--cursor-speed) ease;
+    margin var(--cursor-speed) ease,
+    border-color var(--cursor-speed) ease;
 }
 
 /* ---- Hover state (applied by JS via class) ---- */
 .cursor-dot--hover {
-  width: calc(var(--cursor-size) * var(--cursor-hover-scale));
-  height: calc(var(--cursor-size) * var(--cursor-hover-scale));
-  margin-top: calc(var(--cursor-size) * var(--cursor-hover-scale) / -2);
-  margin-left: calc(var(--cursor-size) * var(--cursor-hover-scale) / -2);
-
-  background-color: transparent;
-  border: 2px solid #ffffff;
-  mix-blend-mode: difference;
+  width: calc(var(--cursor-size) * 1.5);
+  height: calc(var(--cursor-size) * 1.5);
+  margin-top: calc(var(--cursor-size) * 1.5 / -2);
+  margin-left: calc(var(--cursor-size) * 1.5 / -2);
+  border-color: #888888;
 }
 /* ---- Touch devices — restore native cursor ---- */
 @media (hover: none) and (pointer: coarse) {

@@ -28,13 +28,13 @@ const services: Service[] = [
     variant: 'amber',
   },
   {
-    id: 'web-development',
+    id: 'web-developmen',
     num: '02',
-    tag: 'PLATFORMS',
+    tag: 'SHOWCASE',
     Icon: Store,
-    title: 'Web Development',
+    title: 'E-Portfolio Website',
     description:
-      'Clean, performant websites and web apps built from scratch — pixel-perfect design to production-ready code.',
+      'Custom E-Portfolio websites for businesses, personal branding, and visual portfolios — built for speed, design, and conversion.',
     variant: 'dark',
   },
   {

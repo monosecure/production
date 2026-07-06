@@ -76,3 +76,25 @@
 .marquee-square-dots:hover .marquee-square-dots__track {
   animation-play-state: paused;
 }
+
+/* =========================================
+   DARK MODE — MARQUEE
+   ========================================= */
+[data-theme="dark"] .marquee {
+  background: #f5a623;
+  border-color: #f5a623;
+}
+
+[data-theme="dark"] .marquee__item,
+[data-theme="dark"] .marquee__dot {
+  color: #0a0a0a;
+}
+
+[data-theme="dark"] .marquee-square-dots {
+  background-color: #1a1a1a;
+  border-color: #f5a623;
+}
+
+[data-theme="dark"] .marquee-square-dots__track {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='16' viewBox='0 0 32 16'><rect x='0' y='0' width='16' height='16' fill='%23f5a623'/></svg>");
+}

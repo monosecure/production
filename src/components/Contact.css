@@ -228,11 +228,39 @@ a.contact__info-value:hover {
   opacity: 0.35;
 }
 
+/* Fix browser autofill colors in light mode */
+.contact__form-input:-webkit-autofill,
+.contact__form-input:-webkit-autofill:hover,
+.contact__form-input:-webkit-autofill:focus,
+.contact__form-input:-webkit-autofill:active,
+.contact__form-textarea:-webkit-autofill,
+.contact__form-textarea:-webkit-autofill:hover,
+.contact__form-textarea:-webkit-autofill:focus,
+.contact__form-textarea:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 9999px #fff inset !important;
+  -webkit-text-fill-color: var(--ms-ink) !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
 /* Focus state — brutal 4px shadow */
 .contact__form-input:focus,
 .contact__form-textarea:focus {
   box-shadow: 4px 4px 0 0 var(--ms-ink);
   border-color: var(--ms-ink);
+}
+
+.contact__form-input[aria-invalid="true"],
+.contact__form-textarea[aria-invalid="true"] {
+  border-color: #d32f2f;
+}
+
+.contact__form-error {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #d32f2f;
 }
 
 /* Submit Button — matches original .btn-brutal */
@@ -367,4 +395,75 @@ a.contact__info-value:hover {
   .contact::before {
     background-size: 75% 47px;
   }
+}
+
+/* =========================================
+   DARK MODE — CONTACT
+   ========================================= */
+[data-theme="dark"] .contact::before {
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 80' preserveAspectRatio='none'><path d='M0 40 Q 50 0 100 40 T 200 40 T 300 40 T 400 40 T 500 40 T 600 40 T 700 40 T 800 40 T 900 40 T 1000 40 T 1100 40 T 1200 40' fill='none' stroke='%23f5a623' stroke-width='4'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 80' preserveAspectRatio='none'><path d='M0 40 Q 50 0 100 40 T 200 40 T 300 40 T 400 40 T 500 40 T 600 40 T 700 40 T 800 40 T 900 40 T 1000 40 T 1100 40 T 1200 40' fill='none' stroke='%23f5a623' stroke-width='4'/></svg>");
+}
+
+[data-theme="dark"] .contact__label {
+  background-color: #1e1e1e;
+}
+
+[data-theme="dark"] .contact__info-card {
+  background-color: #1e1e1e;
+}
+
+[data-theme="dark"] .contact__info-icon {
+  color: #0a0a0a;
+}
+
+[data-theme="dark"] .contact__form-wrapper {
+  background-color: #1e1e1e;
+}
+
+[data-theme="dark"] .contact__form-input,
+[data-theme="dark"] .contact__form-textarea {
+  background-color: #2a2a2a;
+  color: #f5a623;
+}
+
+[data-theme="dark"] .contact__form-input::placeholder,
+[data-theme="dark"] .contact__form-textarea::placeholder {
+  color: #f5a623;
+  opacity: 0.35;
+}
+
+[data-theme="dark"] .contact__submit {
+  color: #0a0a0a;
+}
+
+[data-theme="dark"] .contact__submit svg {
+  color: #0a0a0a;
+}
+
+[data-theme="dark"] .contact__submit:hover {
+  color: var(--ms-ink);
+}
+
+[data-theme="dark"] .contact__submit:hover svg {
+  color: var(--ms-ink);
+}
+
+[data-theme="dark"] .contact__success-icon {
+  color: #0a0a0a;
+}
+
+/* Fix browser autofill colors in dark mode */
+[data-theme="dark"] .contact__form-input:-webkit-autofill,
+[data-theme="dark"] .contact__form-input:-webkit-autofill:hover,
+[data-theme="dark"] .contact__form-input:-webkit-autofill:focus,
+[data-theme="dark"] .contact__form-input:-webkit-autofill:active,
+[data-theme="dark"] .contact__form-textarea:-webkit-autofill,
+[data-theme="dark"] .contact__form-textarea:-webkit-autofill:hover,
+[data-theme="dark"] .contact__form-textarea:-webkit-autofill:focus,
+[data-theme="dark"] .contact__form-textarea:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 9999px #2a2a2a inset !important;
+  -webkit-text-fill-color: #f5a623 !important;
+  transition: background-color 5000s ease-in-out 0s;
 }

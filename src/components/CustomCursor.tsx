@@ -19,15 +19,6 @@ const DARK_SELECTORS = [
   '.footer',
 ];
 
-const ORANGE_SELECTORS = [
-  // Individual orange elements inside otherwise-dark contexts
-  '.service-card--dark .service-card__icon',
-  // Broad orange (#f5a623) sections
-  '.service-card--amber',
-  '.hero',
-  '.contact',
-  '.navbar',
-];
 
 function hitTest(x: number, y: number, selectors: string[]): boolean {
   for (const sel of selectors) {
@@ -53,7 +44,7 @@ const CustomCursor: React.FC = () => {
     let dotX = 0, dotY = 0;        // smoothed dot position
     let rafId: number;
 
-    const LERP_FACTOR = 0.25; // lower = smoother/more delayed, higher = snappier
+    const LERP_FACTOR = 0.5; // lower = smoother/more delayed, higher = snappier
 
     const onMove = (e: MouseEvent) => {
       mouseX = e.clientX;
@@ -66,16 +57,19 @@ const CustomCursor: React.FC = () => {
         // Smoothly interpolate dot position toward mouse position
         dotX += (mouseX - dotX) * LERP_FACTOR;
         dotY += (mouseY - dotY) * LERP_FACTOR;
-
         dot.style.transform = `translate(${dotX}px, ${dotY}px)`;
 
-        if (hitTest(mouseX, mouseY, DARK_SELECTORS)) {
-          dot.style.backgroundColor = '#ffffff';
-        } else if (hitTest(mouseX, mouseY, ORANGE_SELECTORS)) {
-          dot.style.backgroundColor = '#000000';
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+
+        if (isDark) {
+          // In dark mode: background is dark, so default ring is white.
+          // When hovering yellow/orange text or backgrounds, flip ring to black.
+          const YELLOW_ELEMENTS = ['.hero__title-mono', '.hero__title-secure', '.hero__btn-primary', '.navbar__logo', '.navbar__cta', '.contact__submit', '.service-card--amber'];
+          dot.style.borderColor = hitTest(mouseX, mouseY, YELLOW_ELEMENTS) ? '#000000' : '#ffffff';
         } else {
-          dot.style.backgroundColor = '#000000';
-        }
+          // In light mode: default ring is black. When hovering dark elements, flip ring to white.
+          dot.style.borderColor = hitTest(mouseX, mouseY, DARK_SELECTORS) ? '#ffffff' : '#000000';
+        };
       }
 
       rafId = requestAnimationFrame(animate);

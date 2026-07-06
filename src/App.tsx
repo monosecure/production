@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import Lenis from 'lenis';
+import { ThemeProvider } from './context/ThemeContext';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Marquee from './components/Marquee';
@@ -25,8 +26,10 @@ const App: React.FC = () => {
     };
   }, []);
 
+
+
   return (
-    <>
+    <ThemeProvider>
       <CustomCursor />
       <Navbar />
       <main>
@@ -37,8 +40,9 @@ const App: React.FC = () => {
         <Contact />
       </main>
       <Footer />
-    </>
+    </ThemeProvider>
   );
 };
 
 export default App;
+

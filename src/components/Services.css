@@ -275,3 +275,40 @@
     background-size: 75% 47px;
   }
 }
+
+/* =========================================
+   DARK MODE — SERVICES
+   ========================================= */
+[data-theme="dark"] .services::before {
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 80' preserveAspectRatio='none'><path d='M0 40 Q 50 0 100 40 T 200 40 T 300 40 T 400 40 T 500 40 T 600 40 T 700 40 T 800 40 T 900 40 T 1000 40 T 1100 40 T 1200 40' fill='none' stroke='%23f5a623' stroke-width='2'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 80' preserveAspectRatio='none'><path d='M0 40 Q 50 0 100 40 T 200 40 T 300 40 T 400 40 T 500 40 T 600 40 T 700 40 T 800 40 T 900 40 T 1000 40 T 1100 40 T 1200 40' fill='none' stroke='%23f5a623' stroke-width='2'/></svg>");
+}
+
+/* Amber card — dark bg in dark mode, orange text */
+[data-theme="dark"] .service-card--amber {
+  background-color: #2a2a2a;
+  color: #f5a623;
+}
+
+/* Dark card — orange bg in dark mode, dark text */
+[data-theme="dark"] .service-card--dark {
+  background-color: #f5a623;
+  color: #0a0a0a;
+}
+
+[data-theme="dark"] .service-card--dark .service-card__icon {
+  background-color: #0a0a0a;
+  color: #f5a623;
+}
+
+/* Light card — dark surface */
+[data-theme="dark"] .service-card--light {
+  background-color: #1e1e1e;
+  color: #f5a623;
+}
+
+[data-theme="dark"] .service-card__icon {
+  background-color: #f5a623;
+  color: #0a0a0a;
+}

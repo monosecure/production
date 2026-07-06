@@ -58,6 +58,27 @@
 }
 
 /* =========================================
+   DARK MODE OVERRIDES
+   ========================================= */
+[data-theme="dark"] {
+  --ms-orange: #1a1a1a;
+  --ms-orange-hover: #222222;
+  --ms-cream: #121212;
+  --ms-ink: #f5a623;
+  --ms-ink-soft: #e09820;
+  --color-white: #1e1e1e;
+  --color-cream: #121212;
+  --color-cream-dark: #0e0e0e;
+  --color-text-muted: #999999;
+  --color-border: var(--ms-ink);
+
+  --shadow-card: 8px 8px 0px var(--ms-ink);
+  --shadow-card-hover: 2px 2px 0px var(--ms-ink);
+  --shadow-btn: 6px 6px 0px var(--ms-ink);
+  --shadow-btn-hover: 3px 3px 0px var(--ms-ink);
+}
+
+/* =========================================
    CSS RESET & BASE
    ========================================= */
 *, *::before, *::after {
@@ -105,6 +126,11 @@ img {
 ::selection {
   background: var(--ms-ink);
   color: var(--ms-orange);
+}
+
+[data-theme="dark"] ::selection {
+  background: #f5a623;
+  color: #1a1a1a;
 }
 
 /* =========================================
@@ -384,3 +410,12 @@ img {
   background: var(--ms-orange);
   border-radius: 0;
 }
+
+[data-theme="dark"] ::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: #f5a623;
+}
+
+
