@@ -16,8 +16,10 @@
   --cursor-hover-scale: 0.35s;
 }
 
-/* Hide system cursor everywhere */
-*, *::before, *::after {
+/* Hide system cursor everywhere ONLY when custom cursor is active */
+body.custom-cursor-active *, 
+body.custom-cursor-active *::before, 
+body.custom-cursor-active *::after {
   cursor: none !important;
 }
 

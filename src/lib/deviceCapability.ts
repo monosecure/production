@@ -33,7 +33,6 @@ const _subscribers: PowerStatusCallback[] = [];
 export function shouldSkipAnimationsSynchronously(): boolean {
   if (typeof window === 'undefined') return true;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return true;
-  if (window.matchMedia('(pointer: coarse)').matches) return true;
   return false;
 }
 
@@ -78,9 +77,16 @@ const SCROLL_SETTLE_MS = 150;     // gap between scroll events to consider a "pa
 export function initPerformanceMonitor() {
   if (typeof window === 'undefined') return;
 
-  // Instant gate for reduced-motion / touch
+  // Instant gate for reduced-motion
   if (shouldSkipAnimationsSynchronously()) {
     markLowPower();
+    return;
+  }
+
+  // Mobile browsers aggressively throttle requestAnimationFrame during scroll
+  // on the main thread, causing false positives for low FPS.
+  // Modern phones handle CSS waves fine on the compositor, so bypass the monitor.
+  if (window.matchMedia('(pointer: coarse)').matches) {
     return;
   }
 

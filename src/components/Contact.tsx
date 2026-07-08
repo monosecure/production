@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Mail, Phone, MapPin, CheckCircle, ArrowRight, Send } from 'lucide-react';
 import './Contact.css';
+import { validateEmail } from '../lib/validateEmail';
 
 const Contact: React.FC = () => {
   const [form, setForm] = useState({
@@ -14,10 +15,11 @@ const Contact: React.FC = () => {
 
   const errors = {
     name: form.name.trim() ? '' : 'Your name is required.',
-    email: form.email.trim() ? '' : 'Email is required.',
+    email: validateEmail(form.email),
     subject: form.subject.trim() ? '' : 'Subject is required.',
     message: form.message.trim() ? '' : 'Message is required.',
   };
+
 
   const hasErrors = Object.values(errors).some(Boolean);
 

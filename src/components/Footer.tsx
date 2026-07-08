@@ -56,7 +56,7 @@ const Footer: React.FC = () => {
           <div className="footer__socials">
             {/* Twitter */}
             <a
-              href="#"
+              href="https://x.com/MonoSecure0001"
               className="footer__social-btn"
               aria-label="Twitter / X"
               onMouseEnter={() => twitterRef.current?.startAnimation()}

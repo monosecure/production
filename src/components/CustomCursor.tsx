@@ -91,6 +91,9 @@ const CustomCursor: React.FC = () => {
   useEffect(() => {
     if (skip) return; // No RAF loop, no listeners, nothing
 
+    // Hide native cursor only when custom cursor is active
+    document.body.classList.add('custom-cursor-active');
+
     /* ── Mutable state ─────────────────────────────────── */
     let mouseX = 0, mouseY = 0;
     let dotX = 0, dotY = 0;
@@ -200,6 +203,7 @@ const CustomCursor: React.FC = () => {
 
     /* ── Cleanup ─────────────────────────────────────── */
     return () => {
+      document.body.classList.remove('custom-cursor-active');
       document.removeEventListener('mousemove', onMove);
       window.removeEventListener('scroll', scheduleRectRefresh);
       window.removeEventListener('resize', scheduleRectRefresh);
