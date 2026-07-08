@@ -467,3 +467,24 @@ a.contact__info-value:hover {
   -webkit-text-fill-color: #f5a623 !important;
   transition: background-color 5000s ease-in-out 0s;
 }
+
+/* =========================================
+   PERFORMANCE — wave animation gates
+   ========================================= */
+
+/* Low-power devices: static wave, no animation cost */
+.low-power .contact::before {
+  animation: none;
+}
+
+/* Pause wave when scrolled off-screen (capable devices only) */
+.contact.wave-offscreen::before {
+  animation-play-state: paused;
+}
+
+/* Respect prefers-reduced-motion unconditionally */
+@media (prefers-reduced-motion: reduce) {
+  .contact::before {
+    animation: none;
+  }
+}

@@ -10,23 +10,37 @@ const Navbar: React.FC = () => {
   const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
+    // Cache section elements once — no need to re-query on every scroll
+    const sectionIds = ['home', 'services', 'contact'] as const;
+    const sectionElements: (HTMLElement | null)[] = sectionIds.map((id) =>
+      document.getElementById(id)
+    );
 
-      const sections = ['home', 'services', 'contact'];
-      for (const section of sections) {
-        const el = document.getElementById(section);
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          if (rect.top <= 100 && rect.bottom >= 100) {
-            setActiveSection(section);
-            break;
+    let ticking = false;
+
+    const handleScroll = () => {
+      if (ticking) return; // Skip — already scheduled for this frame
+      ticking = true;
+
+      requestAnimationFrame(() => {
+        setIsScrolled(window.scrollY > 10);
+
+        for (let i = 0; i < sectionIds.length; i++) {
+          const el = sectionElements[i];
+          if (el) {
+            const rect = el.getBoundingClientRect();
+            if (rect.top <= 100 && rect.bottom >= 100) {
+              setActiveSection(sectionIds[i]);
+              break;
+            }
           }
         }
-      }
+
+        ticking = false;
+      });
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 

@@ -32,7 +32,7 @@ const services: Service[] = [
     num: '02',
     tag: 'SHOWCASE',
     Icon: Store,
-    title: 'E-Portfolio Website',
+    title: 'E-Portfolio',
     description:
       'Custom E-Portfolio websites for businesses, personal branding, and visual portfolios — built for speed, design, and conversion.',
     variant: 'dark',

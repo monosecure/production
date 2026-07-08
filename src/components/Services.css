@@ -312,3 +312,24 @@
   background-color: #f5a623;
   color: #0a0a0a;
 }
+
+/* =========================================
+   PERFORMANCE — wave animation gates
+   ========================================= */
+
+/* Low-power devices: static wave, no animation cost */
+.low-power .services::before {
+  animation: none;
+}
+
+/* Pause wave when scrolled off-screen (capable devices only) */
+.services.wave-offscreen::before {
+  animation-play-state: paused;
+}
+
+/* Respect prefers-reduced-motion unconditionally */
+@media (prefers-reduced-motion: reduce) {
+  .services::before {
+    animation: none;
+  }
+}

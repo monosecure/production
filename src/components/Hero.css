@@ -351,3 +351,24 @@
 [data-theme="dark"] .hero__btn-primary:hover {
   color: var(--ms-ink);
 }
+
+/* =========================================
+   PERFORMANCE — wave animation gates
+   ========================================= */
+
+/* Low-power devices: static wave, no animation cost */
+.low-power .hero::before {
+  animation: none;
+}
+
+/* Pause wave when scrolled off-screen (capable devices only) */
+.hero.wave-offscreen::before {
+  animation-play-state: paused;
+}
+
+/* Respect prefers-reduced-motion unconditionally */
+@media (prefers-reduced-motion: reduce) {
+  .hero::before {
+    animation: none;
+  }
+}
